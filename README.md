@@ -18,7 +18,7 @@ O vídeo não é carregado inteiro: o `ffmpeg` extrai só o áudio (WAV mono 16 
 ## Instalação
 
 ```bash
-git clone https://github.com/<seu-usuario>/meeting-transcriber.git
+git clone https://github.com/feliferr/meeting-transcriber.git
 cd meeting-transcriber
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .
