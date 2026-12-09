@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meeting-transcriber"
+version = "0.1.0"
+description = "Transcreve reuniões gravadas em vídeo e identifica quem está falando (WhisperX + pyannote), 100% local."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "MIT" }
+dependencies = [
+    "whisperx>=3.8.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+meeting-transcriber = "meeting_transcriber.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/meeting_transcriber"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
